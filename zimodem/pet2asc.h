@@ -33,7 +33,8 @@
 #   define DEBUG_UART_NUM UART_NUM_0
 # endif
   static HardwareSerial HWSerial(MAIN_UART_NUM);
-  static HardwareSerial DBSerial(DEBUG_UART_NUM);
+  //static HardwareSerial DBSerial(DEBUG_UART_NUM);
+  #define DBSerial Serial // USB OTG Serial, not UART0
 #else
 # include "ESP8266WiFi.h"
 # define HWSerial Serial
