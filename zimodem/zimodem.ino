@@ -31,7 +31,7 @@ const char compile_date[] = __DATE__ " " __TIME__;
 #define INCLUDE_COMET64 true // requires sd shell
 #define INCLUDE_OTH_UPDATES true // comment out if you make incompatible firmware
 //#define INCLUDE_SLIP true  // enable this when it is working.  it is not working.
-//#define SUPPORT_LED_PINS true // enable if you have the spare gpio pins and leds
+#define SUPPORT_LED_PINS true // enable if you have the spare gpio pins and leds
 //#define INCLUDE_CMDRX16 true // enable this if you are David or Kevin
 //#define USE_DEVUPDATER true // only enable this if your name is Bo
 
@@ -60,22 +60,16 @@ const char compile_date[] = __DATE__ " " __TIME__;
 #endif
 
 #ifdef SUPPORT_LED_PINS
-# ifdef GPIO_NUM_0
-#   define DEFAULT_PIN_AA GPIO_NUM_35
-#   define DEFAULT_PIN_HS GPIO_NUM_34
-#   define DEFAULT_PIN_WIFI GPIO_NUM_26
-# else
-#   define DEFAULT_PIN_AA 35
-#   define DEFAULT_PIN_HS 34
-#   define DEFAULT_PIN_WIFI 26
-# endif
-# define DEFAULT_HS_BAUD 38400
+# define DEFAULT_PIN_AA GPIO_NUM_3
+# define DEFAULT_PIN_HS GPIO_NUM_46
+# define DEFAULT_PIN_WIFI GPIO_NUM_45
+# define DEFAULT_HS_BAUD 19200
 # define DEFAULT_AA_ACTIVE LOW
 # define DEFAULT_AA_INACTIVE HIGH
-# define DEFAULT_HS_ACTIVE LOW
-# define DEFAULT_HS_INACTIVE HIGH
-# define DEFAULT_WIFI_ACTIVE LOW
-# define DEFAULT_WIFI_INACTIVE HIGH
+# define DEFAULT_HS_ACTIVE HIGH
+# define DEFAULT_HS_INACTIVE LOW
+# define DEFAULT_WIFI_ACTIVE HIGH
+# define DEFAULT_WIFI_INACTIVE LOW
 #endif
 
 #define DEFAULT_BAUD_RATE 1200
